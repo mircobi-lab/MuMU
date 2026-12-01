@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 
+#include "MBStudioAccess.h"
 namespace ui = mbstudio::ui;
 namespace C = mbstudio::ui::colours;
 using namespace mumu;
@@ -228,14 +229,14 @@ void MuMUPanel::reattach()
         {
             case Kind::knob:
                 c->slider.setColour (juce::Slider::trackColourId, c->timbre ? juce::Colour::fromString (tag) : C::ledAmber);
-                c->sa = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.state, id, c->slider);
+                c->sa = mbstudio::ui::attach<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.state, id, c->slider);
                 break;
             case Kind::combo:
-                c->ca = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (proc.state, id, c->combo);
+                c->ca = mbstudio::ui::attach<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (proc.state, id, c->combo);
                 break;
             case Kind::toggle:
                 c->button.getProperties().set ("ledColour", c->timbre ? tag : "ffffb020");
-                c->ba = std::make_unique<juce::AudioProcessorValueTreeState::ButtonAttachment> (proc.state, id, c->button);
+                c->ba = mbstudio::ui::attach<juce::AudioProcessorValueTreeState::ButtonAttachment> (proc.state, id, c->button);
                 c->button.repaint();
                 break;
         }
@@ -501,6 +502,10 @@ MuMUEditor::MuMUEditor (MuMUProcessor& p) : AudioProcessorEditor (p), proc (p), 
     getConstrainer()->setFixedAspectRatio ((double) MuMUPanel::baseW / MuMUPanel::baseH);
     setResizeLimits (MuMUPanel::baseW / 2, MuMUPanel::baseH / 2, MuMUPanel::baseW * 2, MuMUPanel::baseH * 2);
     setSize ((int) (MuMUPanel::baseW * .9), (int) (MuMUPanel::baseH * .9));
+
+    // regole Apple: VoiceOver e Tab su tutti i controlli, menu standard nell'app Standalone del Mac
+    mbstudio::ui::makeAccessible (*this);
+    mbstudio::ui::installStandaloneMenu ("https://github.com/mircobi-lab/MuMU#readme");
 }
 
 MuMUEditor::~MuMUEditor() { setLookAndFeel (nullptr); }
