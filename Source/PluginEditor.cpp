@@ -366,11 +366,11 @@ void MuMUPanel::resized()
         matrix[s][2]->slider.setBounds (x + 216, y - 4, 36, 36);
         for (int k = 0; k < 3; ++k) matrix[s][k]->cell = {};
     }
-    matrixPageBtn[0].setBounds (matrixArea.getX() + 74, matrixArea.getY() - 1, 56, 20);
-    matrixPageBtn[1].setBounds (matrixArea.getX() + 134, matrixArea.getY() - 1, 56, 20);
+    matrixPageBtn[0].setBounds (matrixArea.getX() + 74, matrixArea.getY() - 3, 56, 22);   // almeno 20 pt anche ridotto
+    matrixPageBtn[1].setBounds (matrixArea.getX() + 134, matrixArea.getY() - 3, 56, 22);
     layoutRow (11, 3, rowY[2], matrixArea.getWidth());
     if (chordCtl != nullptr)
-        chordLearnBtn.setBounds (chordCtl->button.getX(), chordCtl->button.getBottom() + 5, chordCtl->button.getWidth(), 18);
+        chordLearnBtn.setBounds (chordCtl->button.getX(), chordCtl->button.getBottom() + 3, chordCtl->button.getWidth(), 21);
 
     // sequencer
     seqStrip.setBounds (margin, seqY, baseW - 2 * margin, seqH);

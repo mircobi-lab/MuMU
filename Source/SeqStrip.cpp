@@ -286,6 +286,8 @@ void SeqStrip::paint (juce::Graphics& g)
     juce::String tag = "GLOBAL  -  " + juce::String ("SEQ ") + juce::String (slot() + 1) + "  -  " + juce::String (length()) + " STEPS";
     if (proc.state.getRawParameterValue ("G_SEQCHAIN")->load() > .5f) tag << "  -  " << chainText();
     if (seq.transposeShown.load() != 0) tag << "  -  TRANSPOSE " << (seq.transposeShown.load() > 0 ? "+" : "") << seq.transposeShown.load();
+    // lo stato non si affida solo al colore del LED (rosso REC, ambra PLAY): si scrive anche
+    if (rec) tag << "  -  REC"; else if (playing) tag << "  -  PLAY";
     g.setFont (ui::Fonts::label (11.f));
     const float tw = juce::GlyphArrangement::getStringWidth (g.getCurrentFont(), tag) + 6.f;
     ui::paintEngravedLine (g, { cw + 4.f, 8.f }, { (float) getWidth() - tw - 14.f, 8.f });
