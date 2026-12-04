@@ -1,6 +1,7 @@
 #include "PluginEditor.h"
 
 #include "MBStudioAccess.h"
+#include "MBStudioLookAndFeel.h"
 namespace ui = mbstudio::ui;
 namespace C = mbstudio::ui::colours;
 using namespace mumu;
@@ -418,7 +419,7 @@ void MuMUPanel::paint (juce::Graphics& g)
         const juce::String line3 = touched.isNotEmpty() ? touched + "  =  " + touchedValue
                                                         : "VOICES " + juce::String (proc.synth.activeVoices()) + " / 8";
         g.setColour (C::print);
-        g.drawText (line3.toUpperCase(), in.withY (in.getY() + 52.f).withHeight (18.f), juce::Justification::centredLeft, true);
+        g.drawText (mbstudio::ui::upper (line3), in.withY (in.getY() + 52.f).withHeight (18.f), juce::Justification::centredLeft, true);
         ui::paintLed (g, { d.getRight() - 14.f, d.getY() + 12.f }, 3.5f, C::ledGreen, juce::jmin (1.f, proc.synth.getOutputLevel() * 3.f));
     }
     auto chipAt = [&] (float x, float y, const juce::String& t) { ui::paintChip (g, { x, y, ui::chipWidth (t, 16.f), 16.f }, t, 14.f); };
